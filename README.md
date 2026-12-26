@@ -27,6 +27,12 @@ npm run eval                # runs all 40 sample intents + 7 extra scenarios, wr
 Production: `docker build -t twiggy . && docker run -p 3000:3000 -e LLM_API_KEY=... twiggy`, or `npm run build && npm start`.
 The database is re-seeded from `data/*.json` whenever it is empty. Set `EVAL_TOKEN_ENABLED=false` on any deployment that is not a test target.
 
+### Vercel
+
+Vercel runs the Express server in `src/server.ts`; `vercel.json` includes the seed data and gives chat requests up to 60 seconds. Set `LLM_API_KEY` in the Vercel project to enable Gemini. Genie uses Vercel's deployment URL for its internal `/mcp` requests; set `PUBLIC_BASE_URL` only if you need to override it.
+
+Vercel's filesystem is temporary and instance-local. The default `/tmp/twiggy.db` lets the demo start, but accounts, carts, and orders are not durable or shared between instances. Use a persistent database before relying on this deployment for real users.
+
 **Genie's brain.** With `LLM_API_KEY` set, Genie uses any OpenAI-compatible chat-completions endpoint with tool calling (Gemini, Groq, OpenRouter, OpenAI; see `.env.example`). Without a key it falls back to a deterministic rule planner that drives the same MCP tools through the same guards. The UI works in both modes.
 
 ## Getting a test token (for the automated tests)

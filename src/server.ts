@@ -1,7 +1,7 @@
 import express from 'express';
 import { openDatabase } from './db.js';
 import { config } from './config.js';
-import { createApp, startBackground } from './app.js';
+import { createApp, startBackground } from './application.js';
 import { mountAgent } from './agent/routes.js';
 
 const ctx = openDatabase();

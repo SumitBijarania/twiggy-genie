@@ -2,7 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http, { type Server } from 'node:http';
 import { openDatabase } from '../src/db.js';
-import { createApp, listen } from '../src/app.js';
+import { createApp, listen } from '../src/application.js';
 import { mountAgent } from '../src/agent/routes.js';
 import { config } from '../src/config.js';
 import { isPureAffirmation, isPureNegation } from '../src/agent/language.js';

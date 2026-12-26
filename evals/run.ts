@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { openDatabase } from '../src/db.js';
-import { createApp, listen } from '../src/app.js';
+import { createApp, listen } from '../src/application.js';
 import { mountAgent } from '../src/agent/routes.js';
 import { config, ROOT } from '../src/config.js';
 

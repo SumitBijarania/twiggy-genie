@@ -12,7 +12,7 @@ const num = (v: string | undefined, d: number) => (v !== undefined && v !== '' &
 
 export const config = {
   port: num(process.env.PORT, 3000),
-  dbPath: process.env.DB_PATH ?? path.join(ROOT, 'twiggy.db'),
+  dbPath: process.env.DB_PATH ?? (process.env.VERCEL === '1' ? '/tmp/twiggy.db' : path.join(ROOT, 'twiggy.db')),
   dataDir: process.env.DATA_DIR ?? path.join(ROOT, 'data'),
   publicDir: path.join(ROOT, 'public'),
 
@@ -34,7 +34,7 @@ export const config = {
   evalTokenEnabled: process.env.EVAL_TOKEN_ENABLED !== 'false',
 
   /** Self-URL used by the in-process Genie agent to reach /mcp over HTTP, exactly like any external MCP client. */
-  publicBaseUrl: process.env.PUBLIC_BASE_URL,
+  publicBaseUrl: process.env.PUBLIC_BASE_URL ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined),
 
   llm: {
     baseUrl: (process.env.LLM_BASE_URL ?? 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/$/, ''),

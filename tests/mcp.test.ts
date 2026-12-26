@@ -4,7 +4,7 @@ import type { Server } from 'node:http';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { openDatabase } from '../src/db.js';
-import { createApp, listen } from '../src/app.js';
+import { createApp, listen } from '../src/application.js';
 
 let server: Server, base: string, ctx: ReturnType<typeof openDatabase>;
 before(async () => {

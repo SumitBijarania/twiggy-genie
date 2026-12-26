@@ -15,6 +15,7 @@ export function createApp(ctx: Database, extra?: (app: express.Express) => void)
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
+  app.get('/', (_req, res) => res.sendFile('index.html', { root: config.publicDir }));
   app.get('/healthz', (_req, res) => res.json({ ok: true, restaurants: ctx.catalog.restaurants.size, dishes: ctx.catalog.dishes.size }));
   app.get('/favicon.ico', (_req, res) => res.status(204).end());
 

@@ -53,6 +53,13 @@ test('favicon requests return no content instead of 404', async () => {
   assert.equal(res.status, 204);
 });
 
+test('root serves the Genie UI', async () => {
+  const res = await fetch(`${base}/`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') ?? '', /text\/html/);
+  assert.match(await res.text(), /<title>Genie · Twiggy<\/title>/);
+});
+
 const lastTool = (messages: any[]) => { const t = messages.filter((m) => m.role === 'tool'); return t.length ? JSON.parse(t[t.length - 1].content) : null; };
 async function session(profile: object) {
   const token = ((await (await fetch(`${base}/api/eval/token`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(profile) })).json()) as any).token;

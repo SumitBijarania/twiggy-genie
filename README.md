@@ -29,7 +29,7 @@ The database is re-seeded from `data/*.json` whenever it is empty. Set `EVAL_TOK
 
 ### Vercel
 
-Vercel runs the Express server in `src/server.ts`; `vercel.json` includes the seed data and gives chat requests up to 60 seconds. Set `LLM_API_KEY` in the Vercel project to enable Gemini. Genie uses Vercel's deployment URL for its internal `/mcp` requests; set `PUBLIC_BASE_URL` only if you need to override it.
+Vercel runs the Express server in `src/server.ts`; `vercel.json` includes the seed data and UI files and gives chat requests up to 60 seconds. Set `LLM_API_KEY` in the Vercel project to enable Gemini. Genie uses Vercel's deployment URL for its internal `/mcp` requests; set `PUBLIC_BASE_URL` only if you need to override it.
 
 Vercel's filesystem is temporary and instance-local. The default `/tmp/twiggy.db` lets the demo start, but accounts, carts, and orders are not durable or shared between instances. Use a persistent database before relying on this deployment for real users.
 
